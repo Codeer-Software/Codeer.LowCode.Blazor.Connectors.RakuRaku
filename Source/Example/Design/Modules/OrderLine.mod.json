@@ -1,0 +1,103 @@
+{
+  "Name": "OrderLine",
+  "Fields": [
+    {
+      "JsonFieldSettings": {
+        "JsonNodes": [
+          {
+            "Key": "Product"
+          },
+          {
+            "Key": "Quantity",
+            "NodeType": "Number"
+          },
+          {
+            "Key": "UnitPrice",
+            "NodeType": "Number"
+          },
+          {
+            "Key": "Code"
+          },
+          {
+            "Key": "Delivery",
+            "NodeType": "Date"
+          }
+        ]
+      },
+      "Name": "Json",
+      "TypeFullName": "Codeer.LowCode.Blazor.Repository.Design.JsonFieldDesign"
+    },
+    {
+      "IsRequired": true,
+      "DbColumn": "Product",
+      "DisplayName": "品名",
+      "Name": "Product",
+      "TypeFullName": "Codeer.LowCode.Blazor.Repository.Design.TextFieldDesign"
+    },
+    {
+      "DbColumn": "Quantity",
+      "DisplayName": "数量",
+      "Name": "Quantity",
+      "TypeFullName": "Codeer.LowCode.Blazor.Repository.Design.NumberFieldDesign"
+    },
+    {
+      "DbColumn": "UnitPrice",
+      "DisplayName": "単価",
+      "Name": "UnitPrice",
+      "TypeFullName": "Codeer.LowCode.Blazor.Repository.Design.NumberFieldDesign"
+    },
+    {
+      "DbColumn": "Code",
+      "DisplayName": "明細番号",
+      "Name": "Code",
+      "TypeFullName": "Codeer.LowCode.Blazor.Repository.Design.TextFieldDesign"
+    },
+    {
+      "DbColumn": "Delivery",
+      "DisplayName": "納品日",
+      "Name": "Delivery",
+      "TypeFullName": "Codeer.LowCode.Blazor.Repository.Design.DateFieldDesign"
+    }
+  ],
+  "ListLayouts": {
+    "": {
+      "Elements": [
+        [
+          {
+            "FieldName": "Product",
+            "Width": 220,
+            "CanUserSort": false
+          },
+          {
+            "FieldName": "Quantity",
+            "Width": 100,
+            "CanUserSort": false
+          },
+          {
+            "FieldName": "UnitPrice",
+            "Width": 120,
+            "CanUserSort": false
+          },
+          {
+            "FieldName": "Code",
+            "Width": 120,
+            "CanUserSort": false
+          },
+          {
+            "FieldName": "Delivery",
+            "Width": 150,
+            "CanUserSort": false
+          }
+        ]
+      ]
+    }
+  },
+  "SearchLayouts": {
+    "": {
+      "Layout": {
+        "Name": "",
+        "TypeFullName": "Codeer.LowCode.Blazor.Repository.Design.SearchGridLayoutDesign"
+      }
+    }
+  }
+}

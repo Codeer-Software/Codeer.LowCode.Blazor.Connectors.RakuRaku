@@ -424,3 +424,9 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Example design: machine-specific connection strings / deploy target, and the designer's editor state
+Source/Example/Design/designer.settings.Development.json
+Source/Example/Design/.ide/
+# Example: the working folder of the sample app (SQLite, deployed App.zip, files). See Docs/Example.md
+Source/Example/.local/

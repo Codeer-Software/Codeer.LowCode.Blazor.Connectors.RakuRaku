@@ -1,0 +1,300 @@
+{
+  "Tables": [
+    {
+      "Name": "Customers",
+      "KeyColumn": "Id",
+      "Columns": [
+        {
+          "Name": "Id",
+          "Header": "ID",
+          "ItemId": null,
+          "Type": "Number",
+          "Nullable": false,
+          "ReadOnly": true
+        },
+        {
+          "Name": "Code",
+          "Header": "顧客コード",
+          "ItemId": "1001",
+          "Type": "String",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Name",
+          "Header": "顧客名",
+          "ItemId": "1002",
+          "Type": "String",
+          "Nullable": false,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Industry",
+          "Header": "業種",
+          "ItemId": "1003",
+          "Type": "String",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Region",
+          "Header": "地域",
+          "ItemId": "1004",
+          "Type": "String",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Credit",
+          "Header": "与信限度額",
+          "ItemId": "1005",
+          "Type": "Number",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Since",
+          "Header": "取引開始日",
+          "ItemId": "1006",
+          "Type": "Date",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Status",
+          "Header": "取引状況",
+          "ItemId": "1007",
+          "Type": "String",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "DeletedAt",
+          "Header": "削除日時",
+          "ItemId": "1008",
+          "Type": "DateTime",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Created",
+          "Header": "登録日時",
+          "ItemId": "registDate",
+          "Type": "DateTime",
+          "Nullable": true,
+          "ReadOnly": true
+        },
+        {
+          "Name": "Updated",
+          "Header": "更新日時",
+          "ItemId": "updateDate",
+          "Type": "DateTime",
+          "Nullable": true,
+          "ReadOnly": true
+        }
+      ]
+    },
+    {
+      "Name": "OrderLines",
+      "KeyColumn": "Id",
+      "Columns": [
+        {
+          "Name": "Id",
+          "Header": "ID",
+          "ItemId": null,
+          "Type": "Number",
+          "Nullable": false,
+          "ReadOnly": true
+        },
+        {
+          "Name": "OrderNo",
+          "Header": "受注番号",
+          "ItemId": "1101",
+          "Type": "String",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Title",
+          "Header": "件名",
+          "ItemId": "1102",
+          "Type": "String",
+          "Nullable": false,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Amount",
+          "Header": "金額",
+          "ItemId": "1104",
+          "Type": "Number",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Updated",
+          "Header": "更新日時",
+          "ItemId": "updateDate",
+          "Type": "DateTime",
+          "Nullable": true,
+          "ReadOnly": true
+        }
+      ],
+      "Details": {
+        "Name": "Lines",
+        "KeyColumn": "Key",
+        "Columns": [
+          {
+            "Name": "Key",
+            "Header": "明細キー",
+            "ItemId": "detailKey",
+            "Type": "String",
+            "Nullable": true,
+            "ReadOnly": false
+          },
+          {
+            "Name": "Product",
+            "Header": "品名",
+            "ItemId": "1201",
+            "Type": "String",
+            "Nullable": false,
+            "ReadOnly": false
+          },
+          {
+            "Name": "Quantity",
+            "Header": "数量",
+            "ItemId": "1202",
+            "Type": "Number",
+            "Nullable": true,
+            "ReadOnly": false
+          },
+          {
+            "Name": "UnitPrice",
+            "Header": "単価",
+            "ItemId": "1203",
+            "Type": "Number",
+            "Nullable": true,
+            "ReadOnly": false
+          },
+          {
+            "Name": "Code",
+            "Header": "明細番号",
+            "ItemId": "1204",
+            "Type": "String",
+            "Nullable": true,
+            "ReadOnly": false
+          },
+          {
+            "Name": "Delivery",
+            "Header": "納品日",
+            "ItemId": "1205",
+            "Type": "Date",
+            "Nullable": true,
+            "ReadOnly": false
+          }
+        ]
+      }
+    },
+    {
+      "Name": "Orders",
+      "KeyColumn": "Id",
+      "Columns": [
+        {
+          "Name": "Id",
+          "Header": "ID",
+          "ItemId": null,
+          "Type": "Number",
+          "Nullable": false,
+          "ReadOnly": true
+        },
+        {
+          "Name": "OrderNo",
+          "Header": "受注番号",
+          "ItemId": "1101",
+          "Type": "String",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Title",
+          "Header": "件名",
+          "ItemId": "1102",
+          "Type": "String",
+          "Nullable": false,
+          "ReadOnly": false
+        },
+        {
+          "Name": "CustomerId",
+          "Header": "顧客ID",
+          "ItemId": "1103",
+          "Type": "Number",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Amount",
+          "Header": "金額",
+          "ItemId": "1104",
+          "Type": "Number",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "OrderDate",
+          "Header": "受注日",
+          "ItemId": "1105",
+          "Type": "Date",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "DueAt",
+          "Header": "納期日時",
+          "ItemId": "1106",
+          "Type": "DateTime",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "Status",
+          "Header": "状態",
+          "ItemId": "1107",
+          "Type": "String",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "VisitTime",
+          "Header": "訪問時刻",
+          "ItemId": "1108",
+          "Type": "Time",
+          "Nullable": true,
+          "ReadOnly": false
+        },
+        {
+          "Name": "TaxIncluded",
+          "Header": "税込金額",
+          "ItemId": "1109",
+          "Type": "Number",
+          "Nullable": true,
+          "ReadOnly": true
+        },
+        {
+          "Name": "Created",
+          "Header": "登録日時",
+          "ItemId": "registDate",
+          "Type": "DateTime",
+          "Nullable": true,
+          "ReadOnly": true
+        },
+        {
+          "Name": "Updated",
+          "Header": "更新日時",
+          "ItemId": "updateDate",
+          "Type": "DateTime",
+          "Nullable": true,
+          "ReadOnly": true
+        }
+      ]
+    }
+  ]
+}

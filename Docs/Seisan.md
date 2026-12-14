@@ -1,0 +1,130 @@
+# 楽楽精算の操作
+
+楽楽精算の API を、アプリのサーバーの処理 (C#) から呼ぶ操作です。楽楽精算にはレコードを読む API が無いので、データソース (モジュールの表) にはなりません。画面やデザイナの部品もありません。
+
+| 操作 | 楽楽精算の API | 内容 |
+|---|---|---|
+| `ReserveMasterImportAsync` | CSV 取込 API (`POST api/v1/csvimport`) | マスタの CSV 取込を予約する。処理 ID を返す |
+| `GetMasterImportStatusAsync` | CSV 取込状況確認 API (`GET api/v1/csvimportprocess/{処理 ID}`) | 取込の状況・件数・結末 |
+| `GetGeneratedFileAsync` | 自動ファイル出力の取得 API (`GET api/v1/fileGenerate/{ID}/result`) | 自動ファイル出力の設定 (仕訳データなど) の最新のファイルを取る |
+
+> **実物の楽楽精算には一度もつないでいません。** 公開資料に書かれていない点 (送る値の型・応答の項目の位置など) はライブラリが仮定を置いています ([CLAUDE.md](../CLAUDE.md) の「未確認」の S1〜S6)。
+
+## 設定
+
+アプリ (サーバー) に `Codeer.LowCode.Blazor.Connectors.RakuRaku.Server` を追加し、`SeisanSettings` を作って `SeisanOperations` に渡します。設定の置き場 (appsettings・シークレット ストアなど) はアプリが決めます。
+
+```csharp
+using Codeer.LowCode.Blazor.Connectors.RakuRaku.Server;
+
+var seisan = new SeisanOperations(new SeisanSettings
+{
+    Url = "https://example.com/account/",
+    ApiToken = apiToken,
+});
+```
+
+| 項目 | 内容 |
+|---|---|
+| `Url` | 楽楽精算の URL `https://{ドメイン}/{アカウント}/`。`api/v1/` は付けません (ライブラリが付けます。付けるとエラー)。`https://` だけ (`http://` はループバックのアドレスだけ。モック用) |
+| `ApiToken` | 楽楽精算の管理者が発行した API トークン |
+| `TimeoutSeconds` | 1 回の要求のタイムアウト (秒)。既定 60。要求の数の上限で待つ時間の上限も兼ねます |
+| `RequestsPerMinute` | 1 分間に送る要求の数の上限。既定 15、1〜20 (楽楽精算の公表の上限は 1 アカウントにつき毎分 20)。同じ `Url` と `ApiToken` の操作どうしで共有します (照会・取得も数えます) |
+
+- 設定の誤りは、`SeisanOperations` を作るときに `RakuRakuException` (`NotSupported`) になります。文言に URL・トークンは出しません
+- `SeisanOperations` は使い回してかまいません (同時に呼んでも安全です)
+
+## マスタの CSV 取込
+
+```csharp
+var rows = new List<string?[]>
+{
+    new[] { "プロジェクトコード", "プロジェクト名" },   //列は楽楽精算のマスタのテンプレートに合わせる
+    new[] { "P001", "新製品の開発" },
+};
+var reserved = await seisan.ReserveMasterImportAsync(new SeisanMasterImportRequest
+{
+    MasterType = SeisanMasterType.Project,
+    OnDuplicate = SeisanDuplicateAction.Update,
+    FileName = "project.csv",
+    Content = RakuRakuCsv.ToMs932(rows),
+});
+```
+
+| 項目 | 内容 |
+|---|---|
+| `MasterType` | 取込先のマスタ。社員 `Employee`・部門 `Department`・役職 `Position`・支払先 `Payee`・プロジェクト `Project`・承認者の設定 `ApproverSetting`・汎用マスタ 1〜5 `GenericMaster1`〜`5` |
+| `OnDuplicate` | 同じキーのデータが既にあるとき: 飛ばす `Skip` (既定)・更新する `Update`。承認者の設定は `Update` だけ |
+| `SendPasswordEmail` | 取込と同時にパスワード設定のメールを送る。社員マスタだけ |
+| `CreateCategories` | CSV に無いカテゴリを新しく作る。支払先・プロジェクト・汎用マスタだけ (既定 false = 無いカテゴリはエラー) |
+| `FileName` | ファイル名 (`.csv`・200 文字まで・フォルダを含めない) |
+| `Content` | CSV の中身。MS932・5,000,000 バイト・50,000 行 (見出しの行を含む) まで。`RakuRakuCsv.ToMs932(rows)` で作れます (MS932 にできない文字があれば例外) |
+
+- 上の決まりに合わない要求は、送らずに失敗 (`Failed`) で返します
+- 予約が通れば `ProcessId` (処理 ID。楽楽精算が返した文字のまま) が入ります。予約は受け付けまでで、取り込めたかは次の照会で見ます
+- レート管理マスタは、送る値が資料から決まらないので選べません
+
+### 状況を見る
+
+```csharp
+var status = await seisan.GetMasterImportStatusAsync(reserved.ProcessId!, expectedRecordCount: rows.Count - 1);
+```
+
+| 結果 | 内容 |
+|---|---|
+| `State` | 取込待ち `Waiting`・取込中 `Active`・完了 `Completed`・強制終了 `Aborted`・異常終了 `Error` |
+| `SuccessCount` / `FailureCount` | 取り込めた件数・取り込めなかった件数 (返らなければ null) |
+| `IsFinished` | 終わった (完了・強制終了・異常終了) |
+| `Outcome` | ライブラリが分類した結末 (下の表) |
+
+`expectedRecordCount` には取り込ませた行の数 (見出しの行を除く) を渡します。分かれば、件数の合計と比べて結末を決めます。
+
+| `Outcome` | 意味 | すること |
+|---|---|---|
+| `InProgress` | まだ終わっていない | 時間を置いてもう一度照会する |
+| `Succeeded` | 全部取り込めた | なし |
+| `PartiallySucceeded` | 取り込めた行と失敗した行がある | 失敗した行を楽楽精算の画面のログで確かめ、直した行だけを取り込み直す |
+| `Failed` | 1 行も取り込めなかった | 楽楽精算の画面のログで原因を確かめる |
+| `NeedsReview` | 結末を言い切れない (強制終了・異常終了なのに取り込めた行がある・件数が返らない・合計が期待する件数と合わない・0 件ずつ) | 一部が取り込まれていることがあるので、画面で確かめてから訂正の取込を予約する |
+
+失敗した行の中身は API では返りません。楽楽精算の画面で確かめます。
+
+## 自動ファイル出力の取得
+
+```csharp
+var file = await seisan.GetGeneratedFileAsync("301");   //自動ファイル出力の設定の ID (数字)
+if (file.IsSucceeded) File.WriteAllBytes(file.FileName ?? "output.csv", file.Content!);
+```
+
+- 楽楽精算の自動ファイル出力の設定が作った最新のファイルを、`FileName`・`ContentType`・`Content` (バイト列のまま。中身は解析しません) で返します。取るだけで、楽楽精算に新しく出力させることはありません
+- 出力がまだ無いときは `Failed` で `ErrorKind` が `NotFound` です
+- 本文がファイルでなく楽楽精算の応答 (JSON・HTML) だったときは、ファイルにせず失敗で返します (エラーの応答ならそのエラー、ほかは `Unknown` の種類)
+
+## 結果の見方
+
+どの操作も、失敗を例外にせず結果で返します (例外になるのは、呼び出し側が `cancellationToken` で取り消したときだけです)。
+
+| 項目 | 内容 |
+|---|---|
+| `Status` | `Succeeded` (受け付けた・読めた)・`Failed` (受け付けられていない)・`Unknown` (予約を送ったが結果を受け取れなかった。受け付けられたか分からない) |
+| `IsSucceeded` | `Status` が `Succeeded` |
+| `ErrorKind` | 失敗の種類 (`RakuRakuErrorKind`。[Hanbai.md](Hanbai.md) の「エラー」と同じ分け方) |
+| `Message` | 失敗の理由 (ログ用。API トークン・ホスト名・送った CSV・応答の中身は入りません) |
+| `ServiceMessages` | 楽楽精算がエラーの応答で返したメッセージ (入力チェックの指摘など)。送った値がそのまま含まれることがあるので、`Message` とは分けてあります。ログに出すか・利用者に見せるかはアプリが決めます |
+
+- メンテナンス中 (HTTP 200 で返るメンテナンスの画面) は成功にせず、`ServiceUnavailable` の失敗です
+- 照会・取得は、混み合い (429)・一時的な障害 (502・503・504)・通信の失敗を、時間を置いて 3 回までやり直します
+
+## 送り直さない規則
+
+- **予約 (`ReserveMasterImportAsync`) はライブラリが送り直しません。** 送った後に応答を受け取れなければ `Unknown` です。
+  `Unknown` のまま予約し直すと、同じ CSV を二重に取り込むことがあります。楽楽精算の画面で予約が入ったかを確かめてから予約し直してください
+- `Failed` は受け付けられていないので、原因を直して予約し直してかまいません
+- 照会と取得は何度呼んでもかまいません
+- 画面のボタンから予約して照会する見本は、サンプルアプリの「楽楽精算に登録する見本」([Example.md](Example.md)) にあります
+
+## できないこと
+
+- レート管理マスタの取込 (送る値が分かりません)
+- 取り込めなかった行の中身の取得 (API に無い。画面で見ます)
+- 楽楽精算のデータ (経費精算の伝票など) の読み書き

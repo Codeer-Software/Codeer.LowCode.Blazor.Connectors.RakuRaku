@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWPF>true</UseWPF>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<Version>0.1.0</Version>
+		<PackageIcon>IconNuget.png</PackageIcon>
+		<Authors>Codeer</Authors>
+		<Company>Codeer</Company>
+		<Description>Designer support for Codeer.LowCode.Blazor.Connectors.RakuRaku.Server. Registers the specification document that AI assistants read when designing modules bound to the databases of RakuRaku Hanbai, and adds a menu that updates the RakuRaku Hanbai metadata file.</Description>
+		<PackageProjectUrl>https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Connectors.RakuRaku</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Connectors.RakuRaku</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageTags>Blazor;LowCode;Codeer;Elaphos;RakuRaku;RakuRakuHanbai;Connector;Designer</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageReleaseNotes>Initial release.</PackageReleaseNotes>
+		<PackageId>Codeer.LowCode.Blazor.Connectors.RakuRaku.Designer</PackageId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Codeer.LowCode.Blazor" Version="1.4.1" />
+		<PackageReference Include="Codeer.LowCode.Blazor.Designer" Version="1.4.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Codeer.LowCode.Blazor.Connectors.RakuRaku.Server\Codeer.LowCode.Blazor.Connectors.RakuRaku.Server.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+		<None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+		<None Include="..\..\IconNuget.png" Pack="true" PackagePath="\" Visible="false" />
+	</ItemGroup>
+
+	<!-- AI 用の仕様ドキュメント。SpecDocCatalog に登録して ai-refresh が _specs/<名前>.md に書き出す -->
+	<ItemGroup>
+		<None Remove="SpecDocs\**\*.md" />
+		<EmbeddedResource Include="SpecDocs\**\*.md">
+			<LogicalName>Codeer.LowCode.Blazor.Connectors.RakuRaku.Designer.SpecDocs.%(Filename)%(Extension)</LogicalName>
+		</EmbeddedResource>
+	</ItemGroup>
+
+</Project>

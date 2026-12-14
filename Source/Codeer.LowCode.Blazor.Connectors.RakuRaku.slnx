@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Example/">
+    <Project Path="Example/LowCodeApp.Client.Shared/LowCodeApp.Client.Shared.csproj" />
+    <Project Path="Example/LowCodeApp.Client/LowCodeApp.Client.csproj" />
+    <Project Path="Example/LowCodeApp.Designer/LowCodeApp.Designer.csproj" />
+    <Project Path="Example/LowCodeApp.Server/LowCodeApp.Server.csproj" />
+  </Folder>
+  <Project Path="Codeer.LowCode.Blazor.Connectors.RakuRaku.Designer/Codeer.LowCode.Blazor.Connectors.RakuRaku.Designer.csproj" />
+  <Project Path="Codeer.LowCode.Blazor.Connectors.RakuRaku.DesignerTest/Codeer.LowCode.Blazor.Connectors.RakuRaku.DesignerTest.csproj" />
+  <Project Path="Codeer.LowCode.Blazor.Connectors.RakuRaku.SeleniumTest/Codeer.LowCode.Blazor.Connectors.RakuRaku.SeleniumTest.csproj" />
+  <Project Path="Codeer.LowCode.Blazor.Connectors.RakuRaku.Server/Codeer.LowCode.Blazor.Connectors.RakuRaku.Server.csproj" />
+  <Project Path="Codeer.LowCode.Blazor.Connectors.RakuRaku.Test/Codeer.LowCode.Blazor.Connectors.RakuRaku.Test.csproj" />
+  <Project Path="RakuRaku.Mock/RakuRaku.Mock.csproj" />
+</Solution>

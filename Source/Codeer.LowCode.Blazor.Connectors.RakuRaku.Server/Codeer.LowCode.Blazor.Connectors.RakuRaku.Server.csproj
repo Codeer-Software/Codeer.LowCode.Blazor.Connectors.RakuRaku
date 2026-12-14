@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<Version>0.1.0</Version>
+		<PackageIcon>IconNuget.png</PackageIcon>
+		<Authors>Codeer</Authors>
+		<Company>Codeer</Company>
+		<Description>RakuRaku series connector for Elaphos. Binds modules to the databases of RakuRaku Hanbai as a data source (list, search, aggregate, create, update and delete, with detail rows, through the API integration option of RakuRaku Hanbai) and reserves its CSV imports. Also provides typed operations for server-side code: master CSV imports and automatic file output of RakuRaku Seisan, master imports of RakuRaku Seikyu, and report registration and status of RakuRaku Denshi Hozon.</Description>
+		<PackageProjectUrl>https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Connectors.RakuRaku</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Connectors.RakuRaku</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageTags>Blazor;LowCode;Codeer;Elaphos;RakuRaku;RakuRakuHanbai;RakuRakuSeisan;RakuRakuSeikyu;RakuRakuDenshiHozon;Connector</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageReleaseNotes>Initial release.</PackageReleaseNotes>
+		<PackageId>Codeer.LowCode.Blazor.Connectors.RakuRaku.Server</PackageId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- テストだけに internal を見せる (製品アセンブリへの IVT は出さない) -->
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+			<_Parameter1>Codeer.LowCode.Blazor.Connectors.RakuRaku.Test</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Codeer.LowCode.Blazor" Version="1.4.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+		<None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+		<None Include="..\..\IconNuget.png" Pack="true" PackagePath="\" Visible="false" />
+	</ItemGroup>
+
+</Project>
