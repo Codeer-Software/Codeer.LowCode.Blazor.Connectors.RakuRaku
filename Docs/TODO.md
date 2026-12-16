@@ -7,6 +7,7 @@
 4 製品とも、実物に一度もつないでいない (実測 0 件)。公開資料に書かれていない点はライブラリが仮定を置き、モックも同じ仮定で作った。
 仮定を実物で確かめ、違えばライブラリとモック (`RakuRaku.Mock`) を一緒に直す。確かめたものは CLAUDE.md の「確認済み」に移す。
 
+- **楽楽精算から始める** (2026-12-16 の方針: まず楽楽精算だけを対応としてリリースする)。環境の入手について公開ページから分かることは [TestEnvironment.md](TestEnvironment.md) の 4.1。まだ問い合わせていない
 - 検証の環境がまだ無い。作り方と、仮定ごとの確かめ方は [TestEnvironment.md](TestEnvironment.md)
 - 先に、追加調査の依頼書 [04-Research-Request.md](04-Research-Request.md) の回答で詰める (回答は資料の読み取りで、実測の代わりにはならない)
 - 楽楽販売 (仮定 1〜19・D1〜D5・R1〜R2・I1〜I4)
@@ -30,7 +31,11 @@
 
 ## 3. 公開
 
-- NuGet (nuget.org) への公開 (`Codeer.LowCode.Blazor.Connectors.RakuRaku.Server`・`.Designer`)。**実物での検証 (1) の後**。版は 0.1.0 のまま
+- NuGet (nuget.org) への公開。**最初の公開は `Codeer.LowCode.Blazor.Connectors.RakuRaku.Server` だけで、楽楽精算の実物での検証 (1) の後** (2026-12-16 の方針)。版は 0.1.0 のまま
+  - リポジトリは 4 製品のコードを公開したままにし、パッケージの中身も 4 製品のまま出す (検証の済んでいない機能も載せる)
+  - `.Designer` は楽楽販売だけのものなので、楽楽販売を検証するまで登録しない
+  - 公開の前に: README とパッケージの説明に、実物で確かめたのは楽楽精算だけで、楽楽販売・楽楽請求・楽楽電子保存は確かめていないことを書く。
+    CLAUDE.md の「リリース」の手順 (`.Designer` をビルドして 2 つを一緒に pack する・版は 2 つそろえる) を、`.Server` だけを出す形に直す
 - 公開するとき、マニュアル (https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Manual の `JP/user_code/data_source_connector.md`) と本体の AI 用の仕様の「公開しているコネクター」の一覧に足す (本体の担当に頼む)
 - `PackageReleaseNotes` は英語で機能名を 1 行 (いまは "Initial release.")
 

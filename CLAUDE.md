@@ -30,7 +30,8 @@ NuGet パッケージ `Codeer.LowCode.Blazor.Connectors.RakuRaku.Server` / `Code
   `QueryPlanner.cs`・`QueryPlans.cs`・`QueryExecutor.cs`・`HanbaiFilter.cs` は M365 版 (元は Pleasanter 版 https://github.com/Codeer-Software/Codeer.LowCode.Blazor.Connectors.Pleasanter) の写し。共通化は先送り。
   明細を親の表の文字の列 (行の JSON 配列) として見せる形は、kintone 版・NetSuite 版と同じ
 - **現在地と次にやること**: `Docs/Handover.md` (人が読む引き継ぎ) と `Docs/TODO.md`。このファイルの末尾の「確認済み・未確認・未実装」も
-- **実物の検証環境**: `Docs/TestEnvironment.md` (4 製品それぞれの環境を、担当者と会話しながら作る手順と、仮定ごとの確かめ方)。まだ環境は無い
+- **実物の検証環境**: `Docs/TestEnvironment.md` (4 製品それぞれの環境を、担当者と会話しながら作る手順と、仮定ごとの確かめ方)。まだ環境は無い。
+  検証は楽楽精算から始める。環境の入手について公開ページから分かることは `Docs/TestEnvironment.md` の 4.1 (公開ページを読んだだけで、まだ問い合わせていない)
 - **利用者向けの文書**: `README.md`・`Docs/Hanbai.md` (楽楽販売)・`Docs/Seisan.md`・`Docs/Seikyu.md`・`Docs/DenshiHozon.md`・`Docs/RakuRakuMock.md` (モック)・`Docs/Example.md` (サンプルアプリ)
 - **調査資料**: `Docs/01-RakuRaku-API.md` (API の調査) / `Docs/02-RakuRaku-Design.md` (設計の提案) / `Docs/03-RakuRaku-Test.md` (検証環境と受入試験の案)。
   **外部の調査者の資料で、提案であって決定ではない** (食い違うところはこのファイルが優先。中身は変えない)。採らなかった点は下の「調査資料から採らなかったもの」。
@@ -361,6 +362,9 @@ M365 版と同じ形 (`HanbaiDesignerInitializer`)。精算・請求・電子保
 
 ## リリース (NuGet パッケージ)
 
+- **最初の公開の方針 (2026-12-16)**: まず楽楽精算だけを対応としてリリースする。nuget.org に登録するのは `.Server` だけ (楽楽精算の実物での検証の後)。
+  リポジトリは 4 製品のコードを公開したままで、パッケージの中身も 4 製品のまま出す (検証の済んでいない機能も載せる。README とパッケージの説明に、実物で確かめた製品を書く)。
+  `.Designer` は楽楽販売だけのものなので、楽楽販売を検証するまで登録しない。下の手順は 2 つを一緒に出す前提なので、公開の前に `.Server` だけを出す形に直す (`Docs/TODO.md` の 3)
 - パッケージは 2 つ (`.Server`・`.Designer`)。どちらも `GeneratePackageOnBuild`。版 (`<Version>`) は 2 つそろえて上げる (いまは 0.1.0・未公開)
 - `.Designer` が WPF なので VS の MSBuild で、`.Designer` の csproj を `-restore -t:Rebuild -p:Configuration=Release -m:1` でビルドすると、参照している `.Server` も一緒に pack される (各プロジェクトの `bin/Release` に nupkg)
 - 先に nuget.org でその版がまだ無いことを確かめる (公開済みの版の番号で pack し直さない)。変更の無いパッケージの版は上げない。同じ版を手元で作り直したら、NuGet のグローバル パッケージ フォルダの `codeer.lowcode.blazor.connectors.rakuraku*` を消してから使う
@@ -431,11 +435,16 @@ M365 版と同じ形 (`HanbaiDesignerInitializer`)。精算・請求・電子保
 
 **楽楽精算**
 
-- S1. `json` の部の値 (masterId・duplicateKey・sendPasswordEmail・createCategory) は数で送る。項目名 sendPasswordEmail・createCategory (B-1・B-8)
+楽楽精算のマニュアルは公開ページで読める (リンクと、書いてあること・無いことは `Docs/Seisan.md` の「楽楽精算の公式の資料」。2026-12-16 に読んだ)。下の括弧の「資料」はその内容で、実測ではない。
+
+- S1. `json` の部の値 (masterId・duplicateKey・sendPasswordEmail・createCategory) は数で送る。項目名 sendPasswordEmail・createCategory (B-1・B-8)。
+  資料: 楽楽精算のマニュアルに `json` の項目の表も例も無い。項目名と値の意味は楽楽販売のマニュアル (楽楽精算連携オプションの設定方法) にあるが、数か文字かは書かれていない。
+  楽楽精算のマニュアルの成功の応答の例は、送った値の写し (`query`) を引用符つきの文字で書いている (文字で送るのが正しい可能性がある。**実物で最初に確かめる**)
 - S2. 予約の応答の processId は直下 (無ければ items の中)。文字か数 (B-1)
-- S3. 照会の応答の processStatus は直下、successCount・failureCount は items の中 (資料の表と例で位置が違うので、どちらも探す) (B-4・B-9)
+- S3. 照会の応答の processStatus は直下、successCount・failureCount は items の中 (資料の表と例で位置が違うので、どちらも探す。件数の型も表は数値・例は文字なので、数も数字の文字も読む) (B-4・B-9)
 - S4. 自動ファイル出力が無いときは 400 でエラーコード 200 (B-5)
-- S5. masterId の値 (社員 0〜汎用 85) と、承認者の設定 (18) は更新だけ。レート管理の値は分からない (B-2・B-10)
+- S5. masterId の値 (社員 0〜汎用 85) と、承認者の設定 (18) は更新だけ。レート管理の値は分からない (B-2・B-10)。
+  資料: 値の一覧は楽楽販売のマニュアルにある (楽楽精算のマニュアルには無い)。レート管理は対象のマスタに挙がっているが、値はどの資料にも無い
 - S6. メンテナンス中は HTTP 200 で、本文の 1 行目が `Status: 503` (資料による・未実測) (B-6)
 
 **楽楽請求**
