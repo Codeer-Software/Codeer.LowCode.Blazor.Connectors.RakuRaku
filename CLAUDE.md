@@ -31,7 +31,7 @@ NuGet パッケージ `Codeer.LowCode.Blazor.Connectors.RakuRaku.Server` / `Code
   明細を親の表の文字の列 (行の JSON 配列) として見せる形は、kintone 版・NetSuite 版と同じ
 - **現在地と次にやること**: `Docs/Handover.md` (人が読む引き継ぎ) と `Docs/TODO.md`。このファイルの末尾の「確認済み・未確認・未実装」も
 - **実物の検証環境**: `Docs/TestEnvironment.md` (4 製品それぞれの環境を、担当者と会話しながら作る手順と、仮定ごとの確かめ方)。まだ環境は無い。
-  検証は楽楽精算から始める。環境の入手について公開ページから分かることは `Docs/TestEnvironment.md` の 4.1 (公開ページを読んだだけで、まだ問い合わせていない)
+  検証は楽楽精算から始める。環境の入手について分かっていることは `Docs/TestEnvironment.md` の 4.1 (公開ページの内容と、ラクスの回答: 無料トライアルは自社での利用の見込みが前提)
 - **利用者向けの文書**: `README.md`・`Docs/Hanbai.md` (楽楽販売)・`Docs/Seisan.md`・`Docs/Seikyu.md`・`Docs/DenshiHozon.md`・`Docs/RakuRakuMock.md` (モック)・`Docs/Example.md` (サンプルアプリ)
 - **調査資料**: `Docs/01-RakuRaku-API.md` (API の調査) / `Docs/02-RakuRaku-Design.md` (設計の提案) / `Docs/03-RakuRaku-Test.md` (検証環境と受入試験の案)。
   **外部の調査者の資料で、提案であって決定ではない** (食い違うところはこのファイルが優先。中身は変えない)。採らなかった点は下の「調査資料から採らなかったもの」。
