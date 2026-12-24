@@ -125,7 +125,9 @@ if (file.IsSucceeded) File.WriteAllBytes(file.FileName ?? "output.csv", file.Con
 
 ## 楽楽精算の公式の資料
 
-楽楽精算の API は有料の「API 連携オプション」の機能ですが、マニュアルはサポートサイト (楽楽精算サクセスナビ) でログインなしに読めます (2026-12-16 に読んだ内容です。ページは変わることがあります)。
+楽楽精算の API は有料の「API 連携オプション」の機能ですが、マニュアルはサポートサイト (楽楽精算サクセスナビ) でログインなしに読めます (2026-12-16 と 2026-12-24 に読んだ内容です。ページは変わることがあります)。
+
+### API の仕様
 
 | 資料 | 書いてあること |
 |---|---|
@@ -134,7 +136,40 @@ if (file.IsSucceeded) File.WriteAllBytes(file.FileName ?? "output.csv", file.Con
 | [「楽楽精算」連携オプション：設定方法](https://success-navi.rakurakuhanbai.jp/manual/detail/1080) (楽楽販売のマニュアル) | CSV 取込 API に渡す `json` の項目 (`masterId`・`duplicateKey`・`sendPasswordEmail`・`createCategory`) と値の意味。`masterId` とマスタの対応 (社員 0〜汎用マスタ 5 の 85) |
 | [CSV 自動取込で連携できるマスタ](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2497) | 対象のマスタ (社員・部門・役職・支払先・プロジェクト・汎用・承認フローの設定・レート管理)。CSV 取込は新規登録と変更だけで、削除はできない |
 | [サーバーが停止中のときの API の挙動](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2493) | 停止中は 3 つの API とも HTTP 200 でメンテナンスの HTML を返し、1 行目が `Status: 503 Maintenance mode` |
+| [API で取り込める項目名一覧 (Excel)](https://success-navi.rakurakucloud.jp/hubfs/seisan/site/success-navi/manual/mcat_6/scat_1/RSCS_118_API%E3%81%A7%E5%8F%96%E3%82%8A%E8%BE%BC%E3%82%81%E3%82%8B%E9%A0%85%E7%9B%AE%E5%90%8D%E4%B8%80%E8%A6%A7.xlsx) | マスタごとの、取り込める項目 (中身は読んでいません) |
+
+### オプションの範囲と、関係するオプション
+
+| 資料 | 書いてあること |
+|---|---|
 | [API連携オプション ご利用検討中の方へ](https://success-navi.rakurakucloud.jp/seisan/option/detail/4008) | オプションの紹介。IP アドレス制限・SSL クライアント認証のオプションを契約している環境では、接続元の IP アドレスの登録・証明書が要る。販売代理店経由の契約では使えないことがある |
+| [API連携オプションのよくある質問](https://success-navi.rakurakucloud.jp/seisan/option/detail/4010) | 下の FAQ の一覧 |
+| [「伝票データ出力」を API で自動出力・連携できるか](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2489) | できない。オプションでできるのは、仕訳データの自動出力と、マスタの CSV 自動取込の 2 つ |
+| [仕訳データ連携で自動化できる範囲](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2492) | 自動になるのは仕訳データの出力だけ。仕訳の作成 (計上仕訳・支払仕訳)・支払確定・FB データの出力は画面での手作業 |
+| [IPアドレス制限オプション ご利用検討中の方へ](https://success-navi.rakurakucloud.jp/seisan/option/detail/4016) | API 連携とは別のオプション。契約している環境では、API を呼ぶサーバーの IP アドレスを登録する (固定のグローバル IP が要る。IPv6 は登録できない) |
+| [SSLクライアント認証オプション ご利用検討中の方へ](https://success-navi.rakurakucloud.jp/seisan/option/detail/4018) | API 連携とは別のオプション。契約している環境では、API を呼ぶサーバーに SSL クライアント証明書を入れる。専用の URL になる |
+
+### マスタの CSV 取込の運用
+
+| 資料 | 書いてあること |
+|---|---|
+| [CSV 自動取込のファイルのサイズと行数の上限](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2495) | 5 MB・50,000 行まで。超えると 1 件も取り込まずに終わる |
+| [CSV 自動取込で取り込める CSV のフォーマット](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2487) | 文字コードは MS932、改行は CR+LF。囲み文字の付いた値は、囲み文字を除いた中身を取り込む |
+| [CSV 自動取込の連携タイミングの制限](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2488) | 日付・時刻の制限は無い。取込からマスタに反映されるまで、少し時間がかかる |
+| [CSV 自動取込中も楽楽精算を使えるか](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2486) | 使える (取込中も画面は通常どおり) |
+| [排他ロック中でも CSV 自動取込はされるか](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2490) | される。排他ロックは画面の操作を制限するもので、取込には影響しない |
+
+### 自動ファイル出力の運用
+
+| 資料 | 書いてあること |
+|---|---|
+| [過去に出力した仕訳データを自動で取得できるか](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2496) | できない。過去の出力分は、画面の「自動ファイル出力履歴」からのダウンロードか、「仕訳データ出力」からの再出力で、手で取る |
+| [仕訳データの出力を手動実行する手順](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2466) | 「自動ファイル出力の設定」で「手動実行」をすると、その場で出力される。テストでは、手動実行の後に自動ファイル出力の取得 API でファイルを取る |
+| [特定の日付だけ自動出力しない設定](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2485) | 実行タイミングは、毎週の曜日か毎月の日付を選ぶ形。出力を始める時刻は設定の一覧の画面で決める |
+| [実行タイミングを毎月 31 日にしたときの挙動](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2491) | 31 日の無い月は出力しない |
+| [指定した時間に自動出力が始まらない原因](https://success-navi.rakurakucloud.jp/seisan/faq/detail/2029) | 確かめる設定の一覧。開始時刻がメンテナンスと重なると、終わってから出力する。エラーのときは「自動ファイル出力履歴」のレポートを見る |
+
+### 資料から決まらない点
 
 資料から決まらない点があり、ライブラリは仮定を置いています ([CLAUDE.md](../CLAUDE.md) の「未確認」の S1〜S6)。
 
@@ -146,9 +181,20 @@ if (file.IsSucceeded) File.WriteAllBytes(file.FileName ?? "output.csv", file.Con
 
 サンプルプログラムは、契約者がサポートサイトの「お問い合わせ > 機能・操作の質問」から依頼すると提供されます (ダウンロードはできません。動作の保証は無いと書かれています)。ライブラリはサンプルプログラムを見ずに作っています。
 
+### 資料から分かる、使うときの制限
+
+- **仕訳データを取れる頻度は、楽楽精算の自動ファイル出力の設定で決まります。** 読んだ資料では、実行タイミングは曜日か日付の指定と開始時刻で、何分おきという指定は見当たりません (設定できる最短の間隔は確かめていません)。
+  `GetGeneratedFileAsync` を短い間隔で呼んでも、楽楽精算が次に出力するまでは新しいファイルになりません。すぐに出力させるには、画面で「手動実行」をします (API からは出力させられません)
+- **過去に出力した仕訳データは、API では取れません** (画面で取ります)。取り逃がさないためには、出力のたびに取る運用にします。どの時点の出力までを API で取れるかは、資料に書かれていません
+- **マスタの取込は、予約してから反映されるまでに時間がかかります。** 取込の予約に日付・時刻の制限はありません
+- 資料に書かれていない点: 自動ファイル出力で出力した仕訳が、画面での出力の操作 (出力済みの扱いなど) にどう影響するか・同じファイルを何度取っても同じ中身が返るか
+
 ## できないこと
 
 - レート管理マスタの取込 (送る値が分かりません)
 - マスタの行の削除 (楽楽精算の CSV 取込は新規登録と変更だけです。画面で消します)
 - 取り込めなかった行の中身の取得 (API に無い。画面で見ます)
-- 楽楽精算のデータ (経費精算の伝票など) の読み書き
+- 楽楽精算のデータ (経費精算の伝票など) の読み書き。伝票データの出力も、楽楽精算の API にありません
+- 過去に出力した仕訳データの取得・仕訳データをその場で出力させること (楽楽精算の API にありません)
+- **SSL クライアント認証オプションを契約している環境への接続**。接続元にクライアント証明書が要りますが、ライブラリには証明書を指定する設定がありません (未対応)。
+  IP アドレス制限オプションを契約している環境には、アプリのサーバーの IP アドレスを楽楽精算に登録すれば接続できます (資料による。確かめていません)
